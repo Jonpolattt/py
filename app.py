@@ -128,3 +128,138 @@ sonlar.sort() # sortlab beradi
 print(sonlar)
 # Natija: [1.5, 3, 8, 15, 42]
 
+# # 1
+# matn = "ABCDEFG"
+# print(matn[::-1])
+
+# # 2 
+# matn = input('Matn kiriting: ')
+# sozlar = matn.split()
+# teskarisi = []
+
+# for i in range(len(sozlar)):
+#     teskarisi.append(sozlar[i][::-1])
+    
+# print(" ".join(teskarisi))
+
+# 3 
+# matn = input("Matn kiriting: ")
+# sozlar = matn.split()
+# yangi_sozlar = []
+
+# for soz in sozlar:
+#     if len(soz) > 1:
+#         yangi_soz = soz[-1] + soz[1:-1] + soz[0]
+#     else:
+#         yangi_soz = soz
+#     yangi_sozlar.append(yangi_soz)
+
+# yangi_matn = " ".join(yangi_sozlar)
+# print(yangi_matn)
+
+
+
+# 4 
+matn = input("Matn kiriting: ")
+sozlar = matn.split()
+yangi_sozlar = []
+unli_harfilar = [ "a", "e", "i", "o", "u", "o"]
+
+# for i in range(len(sozlar))
+
+
+## ################# 1 vazifa
+class Hamyon:
+    def __init__(self, boshlangich_balans=100):
+        self.balans = boshlangich_balans
+        self.tarix = []
+
+    def toldirish(self, summa):
+        if summa > 0:
+            self.balans += summa
+            self.tarix.append(f"+{summa} so'm (Hisob to'ldirildi)")
+            print(f"Summa muvaffaqiyatli to'ldirildi. Hisobingizda: {self.balans} so'm")
+        else:
+            print("0 dan baland summa kiriting!")
+
+    def tolash(self, summa):
+        if summa <= 0:
+            print("0 dan baland summa kiriting!")
+        elif summa > self.balans:
+            print(f"Hisobingizda mablag' yetarli emas! Hozirgi balans: {self.balans} so'm")
+        else:
+            sabab = input("Nima uchun to'lov qilyapsiz: ")
+            self.balans -= summa
+            self.tarix.append(f"-{summa} so'm (Sabab: {sabab})")
+            print(f"To'lov amalga oshirildi. Hisobingizda: {self.balans} so'm")
+
+    def tarixni_korish(self):
+        print("\n--- O'tkazmalar tarixi ---")
+        for amal in self.tarix:
+            print(amal)
+
+
+hamyonim = Hamyon() 
+
+kirim = int(input("Qancha summa to'ldirasiz: "))
+hamyonim.toldirish(kirim)
+
+chiqim = int(input("\nQancha summa to'laysiz: "))
+hamyonim.tolash(chiqim)
+
+hamyonim.tarixni_korish()
+# ## ################# 7 vazifa
+class Talaba: 
+    def __init__(this, boshlangich_baho = 0, ):
+        this.boshlangich_baho = boshlangich_baho
+    
+    def qosh (this, baho):
+        if baho >= 2 & baho <= 5:
+            this.boshlangich_baho = baho
+            print(f"bahoyingiz: {this.boshlangich_baho}")
+            
+            if baho == 2:
+                print('Bu bola girt dangasa ish yoqmas takasaltang ekan')
+        else:
+            print("Kiritilgan baho 2 dan past yoki 5 dan baland")
+        
+
+khondamir = Talaba()
+
+bahosi = int(input("Necha bal oldi: "))
+khondamir.qosh(bahosi)
+
+# # Mahsulot classi
+# class Mahsuot:
+#     def __init__(self, name, value):
+#         self.name = name
+#         self.value = value
+
+#     def chegirma(self, foiz = 10):
+#         print(f"{self.name}ning chegirmadagi narxi ${(1-foiz/100)*self.value} bo'ldi")
+    
+# m1 = Mahsuot("Iphone 18 pro max",1800)
+# m1.chegirma(15)
+# # 10
+
+
+class Kutubxona:
+    def __init__(self):
+        self.kutubxona = []
+    
+    def kitob_qush(self,nomi):
+        if nomi in self.kutubxona:
+            print("Bu kitob mavzjud")
+        else:
+            self.kutubxona.append(nomi)
+
+    def kitob_bormi(self,nomi):
+        if nomi in self.kutubxona:
+            return True
+        return False
+    
+k1 = Kutubxona()
+k1.kitob_qush("O'tkan kunlar")
+k1.kitob_qush("Eh kiber 3-25")
+print(k1.kutubxona)
+print(k1.kitob_bormi("O'tkan kunlar"))
