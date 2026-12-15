@@ -263,3 +263,157 @@ k1.kitob_qush("O'tkan kunlar")
 k1.kitob_qush("Eh kiber 3-25")
 print(k1.kutubxona)
 print(k1.kitob_bormi("O'tkan kunlar"))
+
+
+class Parol:
+    def __init__(self, parol):
+        self.parol = parol
+        self.parolDarajasi = 0
+
+    def uzunlik_yetarli(self):
+        return len(self.parol) >= 8
+
+    def katta_harf_bor(self):
+        return any(belgi.isupper() for belgi in self.parol)
+
+    def raqam_bor(self):
+        return any(belgi.isdigit() for belgi in self.parol)
+
+    def daraja(self):
+        ball = 0
+        if self.uzunlik_yetarli():
+            ball += 1
+        if self.katta_harf_bor():
+            ball += 1
+        if self.raqam_bor():
+            ball += 1
+
+        self.parolDarajasi = ball
+        return self.parolDarajasi
+
+
+p1 = Parol("salom")
+print(f"Sizning parolingiz darajasi: {p1.daraja}")  
+
+
+class Hisob:
+    def __init__(this, user, togri_parol="12345678"):
+        this.user = user
+        this.togri_parol = togri_parol
+        this.hato_urunishlar = 0
+
+    def login(this, kiritilgan_parol):
+        if this.hato_urunishlar >= 3:
+            print("Siz bloklandingiz")
+            return
+
+        if kiritilgan_parol == this.togri_parol:
+            this.hato_urunishlar = 0 
+            print("Xush kelibsiz")
+        else:
+            this.hato_urunishlar += 1
+            qolgan = 3 - this.hato_urunishlar
+
+            if qolgan > 0:
+                print(f"Siz noto'g'ri parol kiritdingiz, sizda {qolgan} ta urinish qoldi")
+            else:
+                print("Siz bloklandingiz")
+
+
+a1 = Hisob("rav")
+a1.login("1111")      
+
+
+class Firewall:
+    def __init__(self):
+        self.ruxsat_portlar = set()
+        self.bloklangan_iplar = set()
+
+    def port_och(self, port):
+        self.ruxsat_portlar.add(port)
+
+    def ip_blokla(self, ip):
+        self.bloklangan_iplar.add(ip)
+
+    def tekshir(self, ip, port):
+        if ip in self.bloklangan_iplar:
+            return "RAD: IP bloklangan"
+        if port not in self.ruxsat_portlar:
+            return "RAD: port yopiq"
+        return "RUXSAT"
+
+
+fw = Firewall()
+fw.port_och(80)
+fw.port_och(443)
+fw.ip_blokla("192.168.1.50")
+
+print(fw.tekshir("192.168.1.10", 80))    
+print(fw.tekshir("192.168.1.50", 80))  
+print(fw.tekshir("192.168.1.10", 22))
+
+class Talaba:
+    university = "IDU" # class xususiyati
+    talaba_soni = 0 # class xususiyati
+    
+    def __init__(this, ism):
+        this.ism = ism # object xususuyati
+        Talaba.talaba_soni += 1
+
+t1 = Talaba("Xondamir")
+t2 = Talaba("Nodirbek")
+
+print(getattr(t1, "yosh", "yosh mavjud emas")) # berilgan atribute busa qaytaradi bolmasa hato
+print(setattr(t1, "yosh", 19)) # yangi atribute qoshadi
+print(hasattr(t2, "yosh")) # Berilgan atribute bormi True False
+print(vars(t1)) # objectdagi barcha atribute lardi qaytaradi
+print(delattr(t1, 'ism')) # atribute uchiradi
+
+
+# Polimorfizm
+
+class Inson:
+    def ovoz(self):
+        return "Salom"
+
+class Talaba(Inson):
+    def ovoz(self):
+        return "Assalomu alaykum"
+
+class Xodim(Inson):
+    def ovoz(self):
+        return "Alik"
+
+m = [Inson(), Talaba(), Xodim()]
+
+for x in m:
+    print(x.ovoz())
+
+class Xodim:
+    def __init__(self, ism, maosh):
+        self.ism = ism
+        self.maosh = maosh
+
+    def malumot(self):
+        return f"Ism: {self.ism}; Maosh: {self.maosh}"
+
+    def yillik(self):
+        return self.maosh*12
+
+class  Manager(Xodim):
+    def __init__(self, ism, maosh, bonus):
+        super().__init__(ism, maosh, )
+        self.bonus = bonus        
+
+    def malumot(self):
+        return super().malumot()+ f"; Bonus: {self.bonus}"
+
+    def yillik(self):
+        return super().yillik()+ self.bonus
+
+x1 =Xodim("Nodirbek", 2000)
+print(x1.malumot())
+print(x1.yillik())
+m1 = Manager("Jonpolat", 2200, 1300)
+print(m1.malumot())
+print(m1.yillik())
